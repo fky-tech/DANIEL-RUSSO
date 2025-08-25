@@ -43,20 +43,36 @@
             font-display: swap; /* This helps with font loading performance */
         }
 
+        @font-face {
+            font-family: 'Proxima Nova';
+            src: url('path/to/proxima-nova-bold.woff2') format('woff2'),
+                url('path/to/proxima-nova-bold.woff') format('woff');
+            font-weight: 800; /* This corresponds to your font-extrabold */
+            font-style: normal;
+        }
+
+        /* @font-face {
+            font-family: 'Nova Mono';
+            src: url('path/to/NovaMono-Regular.woff2') format('woff2'),
+                url('path/to/NovaMono-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        } */
+
         html {
             scroll-behavior: smooth;
         }
 
         /* Custom Tailwind-compatible class to apply the font */
         /* This can be used in your HTML elements */
-        .font-avenir-light {
+        /* .font-avenir-light {
             font-family: 'AvenirLTW01-35Light', sans-serif;
         }
         .font-didot {
             font-family: 'didot-w01-italic', sans-serif;
-        }
+        } */
         body {
-            font-family: 'Inter', sans-serif;
+            /* font-family: 'Inter', sans-serif; */
             overflow-x: hidden; /* Prevent horizontal scroll */
         }
         .carousel-item {
@@ -373,7 +389,7 @@
         }
     </style>
 </head>
-<body class="text-white font-avenir-light">
+<body class="text-white">
 
     <!-- Header and Navigation -->
     <header class="h-20 p-4 md:p-4 flex justify-between items-center z-50 bg-black fixed left-0 right-0 md:static">
@@ -387,6 +403,7 @@
 
 
         <nav class="hidden md:flex md:fixed right-10 h-10 ps-60 pr-5 bg-black z-50 items-center space-x-6 lg:space-x-8">
+            <a href="#video-section" class="nav-link text-[13px] text-[#dbd9d7] font-avenir-light hover:text-[#37dafd]">HOME</a>
             <a href="#about-section" class="nav-link text-[13px] text-[#dbd9d7] font-avenir-light hover:text-[#37dafd]">ABOUT</a>
             <a href="#services" class="nav-link text-[13px] text-[#dbd9d7] font-avenir-light hover:text-[#37dafd]">SERVICES</a>
             <a href="#section-1" class="nav-link text-[13px] text-[#dbd9d7] font-avenir-light hover:text-[#37dafd]">OUR WORK</a>
@@ -411,6 +428,7 @@
         </button>
         
         <nav class="flex flex-col space-y-8 mt-10 text-center">
+            <a href="#video-section" class="nav-link text-[13px] text-[#dbd9d7] font-avenir-light hover:text-[#37dafd]">HOME</a>
             <a href="#about-section" class="nav-link text-[13px] text-[#dbd9d7] font-avenir-light hover:text-[#37dafd]">ABOUT</a>
             <a href="#services" class="nav-link text-[13px] text-[#dbd9d7] font-avenir-light hover:text-[#37dafd]">SERVICES</a>
             <a href="#section-1" class="nav-link text-[13px] text-[#dbd9d7] font-avenir-light hover:text-[#37dafd]">OUR WORK</a>
@@ -421,7 +439,7 @@
     </div>
 
     <!-- Video Section (not full background) -->
-    <section id="video-section" class="video-section relative h-screen w-full flex items-center justify-center overflow-hidden">
+    <section id="video-section" class="video-section relative h-screen w-full flex items-center justify-center overflow-hidden" style="font-family: 'Nova Mono', monospace;">
         <!-- Background Image from user's uploaded file -->
         <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('image_c7956f.jpg');"></div>
 
@@ -436,13 +454,13 @@
         <div class="absolute inset-0 bg-black opacity-20 z-10"></div>
 
         <!-- Main Content Area centered vertically, on top of the video/background -->
-        <div class="absolute inset-0 flex flex-col items-center justify-center text-center z-20 p-4">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
 
             <!-- "DANIEL RUSSO" text as seen in the image, with Avenir font -->
             <!-- <div class="text-[14px] md:text-base tracking-widest text-white italic mb-8 font-avenir-light uppercase">DANIEL RUSSO</div> -->
 
             <!-- Dynamic Title -->
-            <h1 id="dynamic-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-[40px] font-extrabold tracking-widest mb-8 md:mb-9 px-4 uppercase text-white">ANDROMEDA</h1>
+            <h1 class="xl sm:text-5xl md:text-6xl lg:text-[50px] tracking-widest mb-8 md:mb-9 px-4 uppercase text-white" style="font-family: 'Nova Mono', monospace;">ORCA Advertising</h1>
             
             <!-- Play Video Button with original SVG -->
             <div class="z-50">
@@ -601,21 +619,23 @@
 
     
     <!-- About section -->
-    <section id="about-section">
-        <div class="pt-24 md:pt-19 bg-black flex flex-col items-center justify-center py-16 md:py-24 px-4 md:px-16 lg:px-24 relative z-30 text-gray-200 font-avenir-light">
-            <div class="max-w-4xl w-full text-center md:text-left">
+    <section id="about-section" style="font-family: 'Nova Mono', monospace;">
+        <div class="pt-24 md:pt-19 flex flex-col items-center justify-center py-16 md:py-24 px-4 md:px-16 lg:px-24 relative z-30 text-gray-200 font-avenir-light" style="background-image: url('aboutBG2.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+            <div class="absolute inset-0 bg-black opacity-50 z-20"></div>
+
+            <div class="max-w-4xl w-full text-center md:text-left text-white relative z-30">
                 <h1 class="animate-item opacity-0 translate-y-4 transition-all duration-700 ease-out text-3xl sm:text-4xl md:text-5xl font-normal mb-2">Orca Advertising</h1>
                 <h2 class="animate-item opacity-0 translate-y-4 transition-all duration-700 ease-out text-lg sm:text-xl md:text-2xl font-medium mb-6">Cultivate Influence, Killer Impressions!</h2>
 
-                <p id="intro-paragraph" class="animate-item opacity-0 translate-y-4 transition-all duration-700 ease-out text-sm sm:text-base md:text-lg max-w-xl mx-auto md:mx-0 mb-4 text-[#87837e] letter-spacing text-justify">
-                    We believe that **bold designs** and **killer execution** can make a lasting impression. That's why we offer a complete range of marketing solutions that are tailored to meet your unique needs.
+                <p id="intro-paragraph" class="animate-item opacity-0 translate-y-4 transition-all duration-700 ease-out text-sm sm:text-base md:text-lg max-w-xl mx-auto md:mx-0 mb-4 letter-spacing text-justify">
+                    We believe that bold designs and killer execution can make a lasting impression. That's why we offer a complete range of marketing solutions that are tailored to meet your unique needs.
                 </p>
 
                 <div id="full-content" class="hidden transition-all duration-500 ease-in-out">
-                    <p class="text-sm sm:text-base md:text-lg italic max-w-xl mx-auto md:mx-0 mb-4 text-[#87837e] text-justify">
+                    <p class="text-sm sm:text-base md:text-lg italic max-w-xl mx-auto md:mx-0 mb-4 text-justify">
                         Our team of designers, project managers, and execution specialists are experts in their field, with years of experience in delivering high-quality results. We specialize in creating **strategic campaigns** that resonate with your target audience, from stunning visual content to impactful digital marketing strategies.
                     </p>
-                    <a href="#contact" class="flex items-center justify-center md:justify-start text-xs sm:text-sm md:text-base text-[#37dafd] font-medium hover:text-gray-400 transition-colors duration-300">
+                    <a href="#contact" class="flex items-center justify-center md:justify-start text-xs sm:text-sm md:text-base font-medium transition-colors duration-300">
                         Let's Connect
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 md:h-4 md:w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -623,7 +643,7 @@
                     </a>
                 </div>
 
-                <a id="toggle-content" href="#" class="animate-item opacity-0 translate-y-4 transition-all duration-700 ease-out flex items-center justify-center md:justify-start text-xs sm:text-sm md:text-base font-medium hover:text-gray-400 transition-colors duration-300">
+                <a id="toggle-content" href="#" class="animate-item opacity-0 translate-y-4 transition-all duration-700 ease-out flex items-center justify-center md:justify-start text-xs sm:text-sm md:text-base font-medium transition-colors duration-300">
                     Read More
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 md:h-4 md:w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -764,7 +784,7 @@
     </section> -->
 
     <!-- Services section with scroll animation -->
-    <section id="services-section" class="pt-24 md:pt-12 bg-white text-black py-16 md:py-24 relative z-30">
+    <!-- <section id="services-section" class="pt-24 md:pt-12 bg-white text-black py-16 md:py-24 relative z-30">
         <div class="container mx-auto px-4">
             <div class="text-center mb-12 md:mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4 font-avenir-light">Our Marketing Solutions</h2>
@@ -804,9 +824,9 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
-    <section id="services" class="bg-gray-900 text-white py-16 md:py-24">
+    <!-- <section id="services" class="bg-gray-900 text-white py-16 md:py-24" style="font-family: 'Nova Mono', monospace;">
         <div class="container mx-auto px-4 text-center">
             <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Our Services</h2>
             <div class="w-24 h-1 bg-white mx-auto mb-12"></div>
@@ -838,7 +858,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <script>
         const videos = [
@@ -1243,7 +1263,7 @@
 <!--middle-->
  
     <!-- Video Section 1 -->
-    <section class="video-section" id="section-1">
+    <section class="video-section" id="section-1" style="font-family: 'Nova Mono', monospace;">
         <div class="video-carousel" id="carousel-1">
             <!-- Carousel items will be dynamically added via JavaScript -->
         </div>
@@ -1262,7 +1282,7 @@
         
         <div class="video-section-content">
             <!-- <h3 id="section-1-author" class="text-xs md:text-sm font-light text-white opacity-80 mb-1 tracking-widest uppercase"></h3> -->
-            <h1 id="section-1-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-widest mb-8 md:mb-16 px-4"></h1>
+            <h1 id="section-1-title" class="text-4xl sm:text-5xl md:text-6xl font-light tracking-widest mb-8 md:mb-16 px-4"></h1>
             
             <button class="play-button flex items-center justify-center space-x-2 rounded-full text-white hover:text-gray-300 transition-all duration-300 mb-8 md:mb-16 z-50" data-section="2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 border border-white rounded-full " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
@@ -1284,7 +1304,7 @@
         </div>
     </section>
 
-    <section id="video-section-1" class="hidden bg-black">
+    <section id="video-section-1" class="hidden bg-black" style="font-family: 'Nova Mono', monospace;">
         <div class="header-section w-full relative z-10 translate-y-negative">
             <div class="absolute top-0 left-0 w-full h-full bg-cover bg-center" style="background-image: url('http://googleusercontent.com/file_content/7');"></div>
             <div class="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50"></div>
@@ -1380,7 +1400,7 @@
     
 
     <!-- Video Section 2 -->
-    <section class="video-section" id="section-2">
+    <section class="video-section" id="section-2" style="font-family: 'Nova Mono', monospace;">
         <div class="video-carousel" id="carousel-2">
             <!-- Carousel items will be dynamically added via JavaScript -->
         </div>
@@ -1399,7 +1419,7 @@
         
         <div class="video-section-content">
             <!-- <h3 id="section-2-author" class="text-xs md:text-sm font-light text-white opacity-80 mb-1 tracking-widest uppercase"></h3> -->
-            <h1 id="section-2-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-widest mb-8 md:mb-16 px-4"></h1>
+            <h1 id="section-2-title" class="text-4xl sm:text-5xl md:text-6xl font-light tracking-widest mb-8 md:mb-16 px-4"></h1>
             
             <button class="play-button flex items-center justify-center space-x-2 rounded-full text-white hover:text-gray-300 transition-all duration-300 mb-8 md:mb-16 z-50" data-section="2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 border border-white rounded-full " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
@@ -1420,7 +1440,7 @@
         </div>
     </section>
 
-    <section id="video-section-2" class="hidden bg-black">
+    <section id="video-section-2" class="hidden bg-black" style="font-family: 'Nova Mono', monospace;">
         <div class="header-section w-full relative z-10 translate-y-negative">
             <div class="absolute top-0 left-0 w-full h-full bg-cover bg-center" style="background-image: url('http://googleusercontent.com/file_content/7');"></div>
             <div class="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50"></div>
@@ -1631,56 +1651,71 @@
     </div>
 
     <script>
-        const videoModal0 = document.getElementById('video-modal1');
-            const videoPlayer0 = document.getElementById('video-player1');
+        // const videoModal0 = document.getElementById('video-modal1');
+        //     const videoPlayer0 = document.getElementById('video-player1');
 
-            // Function to open the video modal and play the video
-            function openVideo(videoUrl) {
-                // Set the video source to the clicked video's URL
-                videoPlayer0.src = videoUrl;
+        //     function openVideo(videoUrl) {
+        //         videoPlayer0.src = videoUrl;
                 
-                // Show the modal and play the video
-                videoModal1.classList.remove('hidden');
-                videoPlayer0.play();
-            }
+        //         videoModal1.classList.remove('hidden');
+        //         videoPlayer0.play();
+        //     }
 
-            // Function to close the video modal and pause the video
-            function closeVideo() {
-                // Hide the modal
-                videoModal0.classList.add('hidden');
+        //     function closeVideo() {
+        //         videoModal0.classList.add('hidden');
                 
-                // Pause the video to prevent it from playing in the background
-                videoPlayer0.pause();
+        //         videoPlayer0.pause();
                 
-                // Reset the video source to prevent it from loading on next open
-                videoPlayer0.src = '';
-        }
+        //         videoPlayer0.src = '';
+        // }
         // Get the play button and the video element
-        const videoModal1 = document.getElementById('video-modal1');
-            const videoPlayer1 = document.getElementById('video-player1');
+        // const videoModal1 = document.getElementById('video-modal1');
+        //     const videoPlayer1 = document.getElementById('video-player1');
 
-            // Function to open the video modal and play the video
-            function openVideo(videoUrl) {
-                // Set the video source to the clicked video's URL
-                videoPlayer1.src = videoUrl;
+        //     function openVideo(videoUrl) {
+        //         videoPlayer1.src = videoUrl;
                 
-                // Show the modal and play the video
-                videoModal1.classList.remove('hidden');
-                videoPlayer1.play();
-            }
+        //         videoModal1.classList.remove('hidden');
+        //         videoPlayer1.play();
+        //     }
 
-            // Function to close the video modal and pause the video
-            function closeVideo() {
-                // Hide the modal
-                videoModal1.classList.add('hidden');
+        //     function closeVideo() {
+        //         videoModal1.classList.add('hidden');
                 
-                // Pause the video to prevent it from playing in the background
-                videoPlayer1.pause();
+        //         videoPlayer1.pause();
                 
-                // Reset the video source to prevent it from loading on next open
-                videoPlayer1.src = '';
-        }
+        //         videoPlayer1.src = '';
+        // }
         document.addEventListener('DOMContentLoaded', (event) => {
+        // Get a reference to the video and the play button
+            const videoPlayer = document.getElementById('myVideoPlayer');
+    
+    // Select all elements with the class 'play-button'
+    const playButtons = document.querySelectorAll('.play-button');
+
+    // Loop through each play button and attach an event listener
+    playButtons.forEach(playButton => {
+        playButton.addEventListener('click', () => {
+            // This part of the code remains the same for each button
+            if (videoPlayer) {
+                // First, make the video element visible if it's not
+                videoPlayer.classList.remove('hidden');
+
+                // Then, play the video and request fullscreen
+                videoPlayer.play().then(() => {
+                    if (videoPlayer.requestFullscreen) {
+                        videoPlayer.requestFullscreen();
+                    } else if (videoPlayer.webkitRequestFullscreen) {
+                        videoPlayer.webkitRequestFullscreen();
+                    } else if (videoPlayer.msRequestFullscreen) {
+                        videoPlayer.msRequestFullscreen();
+                    }
+                }).catch(error => {
+                    console.error("Error attempting to play video or enter fullscreen:", error);
+                });
+            }
+        });
+    });
             // Select all elements with the class 'all-videos-btn'
             // const allVideosBtns = document.querySelectorAll('#all-videos-btn');
             const allVideosBtn1 = document.querySelector('#all-videos-btn-1');
@@ -1860,7 +1895,7 @@
         const videosData1 = [
             {
                 url: "/videos/video.mp4",
-                title: "Orca Advertising",
+                title: "Dashen Bank S.C. TV Commercial",
                 // author: "Daniel Russo",
                 details: "Introducing Zoorya.et: Dashen Bank, Ethio Telecom, and ETTA Solutions Transform Business",
                 description: "Proud to have produced the latest TVC for Dashen Bank S.C., showcasing their groundbreaking collaboration with ETTA Solutions PLC and ethiotelecom This campaign highlights the launch of Zoorya.et Business Automation. An integrated ERP, POS machine, and cash register business automation system.",
@@ -1879,7 +1914,7 @@
             },
             {
                 url: "/videos/video01.mp4",
-                title: "Orca Advertising",
+                title: "Dashen Bank S.C. TV Commercial",
                 // author: "New Release",
                 details: "Daniel Russo • Action • 00:35",
                 description: "A thrilling video showcasing the latest RC cars in action. Watch as these miniature vehicles race through obstacles and perform high-speed stunts. Perfect for enthusiasts and thrill-seekers alike.",
@@ -1914,7 +1949,7 @@
         const videosData2 = [
             {
                 url: "/videos/video01.mp4",
-                title: "Orca Advertising",
+                title: "Dashen Bank S.C. TV Commercial",
                 // author: "Adventure Series",
                 details: "Daniel Russo • Adventure • 00:45",
                 description: "Join us as we explore hidden urban landscapes and forgotten places. This video takes you on a journey through abandoned buildings and secret city spots that few have seen.",
@@ -1931,7 +1966,7 @@
             },
             {
                 url: "/videos/video.mp4",
-                title: "Orca Advertising",
+                title: "Dashen Bank S.C. TV Commercial",
                 // author: "Marine Life",
                 details: "Daniel Russo • Documentary • 00:38",
                 description: "Dive into the mysterious world beneath the waves. This documentary showcases the incredible diversity of marine life and the challenges facing our oceans today.",
@@ -2286,7 +2321,7 @@
     </script>
 
     <!-- The main footer container -->
-    <footer id="contact" class="bg-black py-16 px-4 md:px-8 lg:px-16 md:pt-24 text-left">
+    <footer id="contact" class="bg-black py-16 px-4 md:px-8 lg:px-16 md:pt-24 text-left" style="font-family: 'Nova Mono', monospace;">
         <!-- Main content area for the footer -->
         <div class="container  mx-auto max-w-4xl">
             <!-- Grid layout for the top sections -->
@@ -2301,14 +2336,14 @@
                         </a>
                         <span class="text-gray-600">|</span>
                         <a href="tel:123-456-7890" class="hover:underline transition-colors duration-300">
-                            123-456-7890
+                            092 961 6162
                         </a>
                     </div>
                 </div>
 
                 <!-- "Join my mailing list" section -->
                 <div class="text-left">
-                    <h3 class="text-lg lg:text-xl font-medium text-gray-100 mb-2 italic">Join my mailing list</h3>
+                    <h3 class="text-lg lg:text-xl font-medium text-gray-100 mb-2 italic">Join our mailing list</h3>
                     <form class="space-y-4">
                         <label for="email" class="block text-sm font-medium text-gray-300">Email*</label>
                         <input
@@ -2339,15 +2374,15 @@
             <div class="flex flex-col items-start space-y-6 mt-10">
                 <!-- Social media icons -->
                 <div class="flex space-x-14 text-gray-400 text-lg">
+                    <a href="https://web.facebook.com/people/Orca-Advertising/61578602997853/#" aria-label="Facebook" class="hover:text-wix-gold transition-colors duration-300"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/orca.advertising.plc/" aria-label="Instagram" class="hover:text-wix-gold transition-colors duration-300"><i class="fab fa-instagram"></i></a>
                     <a href="#" aria-label="Twitter" class="hover:text-wix-gold transition-colors duration-300"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Facebook" class="hover:text-wix-gold transition-colors duration-300"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Vimeo" class="hover:text-wix-gold transition-colors duration-300"><i class="fab fa-vimeo"></i></a>
+                    <a href="" aria-label="Vimeo" class="hover:text-wix-gold transition-colors duration-300"><i class="fab fa-vimeo"></i></a>
                     <a href="#" aria-label="Instagram" class="hover:text-wix-gold transition-colors duration-300"><i class="fab fa-youtube"></i></a>
-                    <a href="#" aria-label="Instagram" class="hover:text-wix-gold transition-colors duration-300"><i class="fab fa-instagram"></i></a>
                 </div>
 
                 <!-- Copyright information -->
-                <p class="text-gray-400 text-sm">&copy; 2023 by Daniel Russo. Powered and secured by <a href="#" class="text-gray-400 hover:text-wix-gold transition-colors duration-300">Wix</a></p>
+                <p class="text-gray-400 text-sm">&copy; 2025 Designed and developed by <a href="#" class="text-gray-400 hover:text-wix-gold transition-colors duration-300">Orca Advertising</a></p>
             </div>
         </div>
     </footer>
